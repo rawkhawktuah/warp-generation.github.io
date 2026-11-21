@@ -136,9 +136,9 @@ function getConfigPrefix() {
     
     const dnsPrefixMap = {
         'malw': 'mlw',
-        'xbox': 'xbx',
+        'geodema': 'gdm',
         'geohide': 'ghd',
-        'comss': 'cms'
+        'bezmezhau': 'bzm'
     };
     
     let prefix = '';
