@@ -30,15 +30,7 @@ function generateRandomEndpoint() {
     
     const selectedServer = getSelectedServer();
     
-    // Фильтруем порты в зависимости от выбранного сервера
-    let availablePorts = [...ports];
-    if (selectedServer === 'ltePL') {
-        availablePorts = ports.filter(port => port !== 988);
-    } else if (selectedServer === 'lteFL') {
-        availablePorts = ports.filter(port => port !== 1010);
-    }
-    
-    let port = availablePorts[Math.floor(Math.random() * availablePorts.length)];
+    const port = ports[Math.floor(Math.random() * ports.length)];
 
     if (selectedServer === 'def') {
         const prefixes = [
@@ -69,19 +61,19 @@ function generateRandomEndpoint() {
     }
 
     const serverMap = {
-		'ltePL': 'tel.pl.tribukvy.ltd',      // Польша LTE
-		'lteFL': 'tel.fi.tribukvy.ltd',   	 // Финляндия LTE
-		'lteDE': 'tel.de.tribukvy.ltd',  	 // Германия LTE
-		'PL': 'pl.tribukvy.ltd',   		  	 // Польша
-		'DE': 'de.tribukvy.ltd',    	  	 // Германия
-		'RU': 'ru0.tribukvy.ltd',  		  	 // Россия
-		'EE': 'ee.tribukvy.ltd',    	 	 // Эстония
-        'NL': 'nl.tribukvy.ltd',  		 	 // Нидерланды
-        'FL': 'fi.tribukvy.ltd',  		 	 // Финляндия
-		'LV': 'lv.tribukvy.ltd' 		 	 // Латвия
+		'ltePL': 'tel.pl.llimonix.pw',      // Польша LTE
+		'lteFL': 'tel.fi.llimonix.pw',   	 // Финляндия LTE
+		'lteDE': 'tel.de.llimonix.pw',  	 // Германия LTE
+		'PL': 'pl.llimonix.pw',   		  	 // Польша
+		'DE': 'de.llimonix.pw',    	  	 // Германия
+		'RU': 'ru0.llimonix.pw',  		  	 // Россия
+		'EE': 'ee.llimonix.pw',    	 	 // Эстония
+        'NL': 'nl.llimonix.pw',  		 	 // Нидерланды
+        'FL': 'fi.llimonix.pw',  		 	 // Финляндия
+		'LV': 'lv.llimonix.pw' 		 	 // Латвия
     };
     
-    const endpoint = serverMap[selectedServer] || 'pl.tribukvy.ltd';
+    const endpoint = serverMap[selectedServer] || 'pl.llimonix.pw';
     return `${endpoint}:${port}`;
 }
 
@@ -580,44 +572,44 @@ rules:
    i1: <b 0xc800000001018800002b45615e996de27ff5ec5f583061ab38eac69fd8fec356802847cd1c7c15a87402bb0a433d4054defedc066e>${awg3cConfig}`;
 			proxy = `- name: "🇵🇱 PL"
   <<: [ *warp-common, *awg ]
-  server: pl.tribukvy.ltd
+  server: pl.llimonix.pw
   port: 500
 - name: "🇳🇱 NL"
   <<: [ *warp-common, *awg ]
-  server: nl.tribukvy.ltd
+  server: nl.llimonix.pw
   port: 500  
 - name: "🇫🇮 FI"
   <<: [ *warp-common, *awg ]
-  server: fi.tribukvy.ltd
+  server: fi.llimonix.pw
   port: 500
 - name: "🇷🇺 RU"
   <<: [ *warp-common, *awg ]
-  server: ru0.tribukvy.ltd
+  server: ru0.llimonix.pw
   port: 500
 - name: "🇱🇻 LV"
   <<: [ *warp-common, *awg ]
-  server: lv.tribukvy.ltd
+  server: lv.llimonix.pw
   port: 500
 - name: "🇩🇪 DE"
   <<: [ *warp-common, *awg ]
-  server: de.tribukvy.ltd
+  server: de.llimonix.pw
   port: 500
 - name: "🇪🇪 EE"
   <<: [ *warp-common, *awg ]
-  server: ee.tribukvy.ltd
+  server: ee.llimonix.pw
   port: 500  
   
 - name: "[LTE] 🇵🇱 PL"
   <<: [ *warp-common, *awg ]
-  server: tel.pl.tribukvy.ltd
+  server: tel.pl.llimonix.pw
   port: 500
 - name: "[LTE] 🇩🇪 DE"
   <<: [ *warp-common, *awg ]
-  server: tel.de.tribukvy.ltd
+  server: tel.de.llimonix.pw
   port: 500  
 - name: "[LTE] 🇫🇮 FI"
   <<: [ *warp-common, *awg ]
-  server: tel.fi.tribukvy.ltd
+  server: tel.fi.llimonix.pw
   port: 500`;
 			proxyg = `proxy-groups:
 - name: WARP + llimonix
@@ -792,44 +784,44 @@ if (isAwg31) {
 proxies:
 - name: "🇵🇱 PL"
   <<: [ *warp-common ]
-  server: pl.tribukvy.ltd
+  server: pl.llimonix.pw
   port: 500
 - name: "🇳🇱 NL"
   <<: [ *warp-common ]
-  server: nl.tribukvy.ltd
+  server: nl.llimonix.pw
   port: 500  
 - name: "🇫🇮 FI"
   <<: [ *warp-common ]
-  server: fi.tribukvy.ltd
+  server: fi.llimonix.pw
   port: 500
 - name: "🇷🇺 RU"
   <<: [ *warp-common ]
-  server: ru0.tribukvy.ltd
+  server: ru0.llimonix.pw
   port: 500
 - name: "🇱🇻 LV"
   <<: [ *warp-common ]
-  server: lv.tribukvy.ltd
+  server: lv.llimonix.pw
   port: 500
 - name: "🇩🇪 DE"
   <<: [ *warp-common ]
-  server: de.tribukvy.ltd
+  server: de.llimonix.pw
   port: 500
 - name: "🇪🇪 EE"
   <<: [ *warp-common ]
-  server: ee.tribukvy.ltd
+  server: ee.llimonix.pw
   port: 500  
   
 - name: "[LTE] 🇵🇱 PL"
   <<: [ *warp-common ]
-  server: tel.pl.tribukvy.ltd
+  server: tel.pl.llimonix.pw
   port: 500
 - name: "[LTE] 🇩🇪 DE"
   <<: [ *warp-common ]
-  server: tel.de.tribukvy.ltd
+  server: tel.de.llimonix.pw
   port: 500  
 - name: "[LTE] 🇫🇮 FI"
   <<: [ *warp-common ]
-  server: tel.fi.tribukvy.ltd
+  server: tel.fi.llimonix.pw
   port: 500`;
 			proxyg = `proxy-groups:
 - name: WARP + llimonix
